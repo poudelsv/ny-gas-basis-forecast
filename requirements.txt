@@ -1,0 +1,8 @@
+beautifulsoup4>=4.12
+requests>=2.31
+pandas>=2.2
+numpy>=2.0,<2.8
+scikit-learn>=1.4
+matplotlib>=3.8
+plotly>=5.16,<6
+jupyter>=1
