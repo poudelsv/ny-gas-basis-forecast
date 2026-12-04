@@ -58,5 +58,3 @@ Use one row per issue and target date for each published snapshot of the selecte
 ## Backtest findings
 
 On 201 matched one-day basis forecasts across three held-out winters, the model with weather forecast revisions scored 0.0415 on Brier error versus 0.0428 for the seasonal baseline. At the illustrative 20% warning threshold it warned before none of the five spike episodes in that sample. In the longer eight-winter sample, the weather-and-storage model warned before four of 18 episodes with two false alerts per winter.
-
-The [screencast walkthrough](Screencast.md) follows the research question, pipeline, notebook, interactive replay, and data limitations.
