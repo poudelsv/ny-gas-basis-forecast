@@ -1,0 +1,4 @@
+# Review the source and summary tables when generated deliverables change.
+outputs/NY_Gas_Basis_Forecast.executed.ipynb -diff linguist-generated=true
+outputs/predictions.csv -diff linguist-generated=true
+outputs/winter-risk-replay.html -diff linguist-generated=true

@@ -3,3 +3,10 @@ __pycache__/
 .ipynb_checkpoints/
 data/*
 outputs/*
+!outputs/NY_Gas_Basis_Forecast.executed.ipynb
+!outputs/enso_sensitivity.csv
+!outputs/forecast_brier.png
+!outputs/forecast_scores.csv
+!outputs/predictions.csv
+!outputs/winter-risk-replay.html
+!outputs/winter_basis.png
