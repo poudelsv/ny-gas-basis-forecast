@@ -7,11 +7,11 @@
 <style>
 :root {
   color-scheme: light;
-  --paper: #e8eee1;
+  --paper: #ffffff;
   --ink: #252822;
   --muted: #575d54;
   --rule: #666d63;
-  --track: #b9c2b5;
+  --track: #c7cdc7;
   --accent: #446655;
   --mono: "IBM Plex Mono", "Menlo", "Cascadia Mono", "Courier New", monospace;
 }
@@ -30,66 +30,69 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   clip-path: inset(50%); white-space: nowrap;
 }
 .frame {
-  width: min(1022px, calc(100% - clamp(16px, 6.1vw, 66px)));
-  margin: clamp(8px, 2.7vw, 29px) auto;
-  padding: clamp(18px, 5.55vw, 60px);
+  width: min(1760px, calc(100% - clamp(16px, 3.6vw, 60px)));
+  margin: clamp(8px, 1.6vw, 24px) auto;
+  padding: clamp(18px, 2.7vw, 44px);
   border: 1px solid var(--rule);
-  border-radius: clamp(24px, 6.5vw, 71px);
+  border-radius: clamp(24px, 3.4vw, 52px);
 }
 .status, .title-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.status { line-height: 1; font-size: clamp(12px, 2.5vw, 27px); margin: 0 0 clamp(24px, 4.35vw, 47px); }
-.status-label { display: inline-flex; align-items: center; gap: .55em; font-size: .61em; letter-spacing: -.015em; }
+.status { line-height: 1; font-size: clamp(14px, 1.65vw, 22px); margin: 0 0 clamp(14px, 2vw, 24px); }
+.status-label { display: inline-flex; align-items: center; gap: .55em; font-size: .74em; letter-spacing: -.015em; }
 .status-label::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: var(--accent); }
-.title-row { position: relative; margin-bottom: clamp(16px, 3vw, 33px); }
-h1 { font-size: clamp(29px, 6.65vw, 72px); font-weight: 400; line-height: 1; letter-spacing: -.075em; }
-.menu-button { flex: none; display: grid; place-content: center; gap: 11px; width: 62px; height: 56px; padding: 4px; border: 0; }
-.menu-button span { width: clamp(24px, 5.2vw, 56px); height: 2px; background: currentColor; }
+.title-row { position: relative; margin-bottom: clamp(16px, 2vw, 28px); }
+h1 { font-size: clamp(31px, 5vw, 63px); font-weight: 400; line-height: 1; letter-spacing: -.075em; }
+.menu-button { flex: none; display: grid; place-content: center; gap: 8px; width: 56px; height: 50px; padding: 4px; border: 0; }
+.menu-button span { width: clamp(24px, 4vw, 50px); height: 2px; background: currentColor; }
 .report-nav {
   position: absolute; z-index: 3; top: calc(100% + 9px); right: 0;
   display: grid; gap: 10px; padding: 15px 19px; border: 1px solid var(--rule);
   border-radius: 16px; background: var(--paper); font-size: 15px;
 }
+.landscape { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(20px, 2.5vw, 40px); align-items: start; }
+.quote-overview { min-width: 0; container-type: inline-size; }
+.story { display: grid; gap: 14px; min-width: 0; }
 .readout {
   display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, .91fr) auto;
-  align-items: center; gap: clamp(10px, 2.35vw, 25px);
-  min-height: clamp(72px, 11.1vw, 120px); padding: 5px 8px 5px clamp(12px, 2.65vw, 29px);
+  align-items: center; gap: clamp(7px, 2.5cqw, 21px);
+  min-height: clamp(65px, 15cqw, 108px); padding: 5px 8px 5px clamp(11px, 3cqw, 25px);
   border: 1px solid var(--rule); border-radius: 999px;
 }
-.readout-value { display: flex; justify-content: space-between; align-items: center; gap: clamp(8px, 1.65vw, 18px); }
-.quote-value { font-size: clamp(27px, 6.1vw, 66px); letter-spacing: -.075em; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.readout-value { display: flex; justify-content: space-between; align-items: center; gap: clamp(5px, 2cqw, 16px); }
+.quote-value { font-size: clamp(24px, 7.5cqw, 61px); letter-spacing: -.075em; line-height: 1.12; font-variant-numeric: tabular-nums; }
 .round-button {
   display: grid; flex: none; place-items: center; padding: 0;
-  width: clamp(24px, 3.85vw, 42px); height: clamp(24px, 3.85vw, 42px); border: 1px solid;
-  border-radius: 50%; font-size: clamp(18px, 2.5vw, 27px); line-height: 1;
+  width: clamp(24px, 5.8cqw, 38px); height: clamp(24px, 5.8cqw, 38px); border: 1px solid;
+  border-radius: 50%; font-size: clamp(18px, 3.8cqw, 25px); line-height: 1;
 }
-.readout-text { font-size: clamp(11px, 2.3vw, 25px); line-height: 1.22; letter-spacing: -.035em; }
-.risk-gauge { position: relative; display: grid; place-items: center; width: clamp(55px, 9.9vw, 107px); aspect-ratio: 1; }
+.readout-text { font-size: clamp(11px, 2.9cqw, 21px); line-height: 1.22; letter-spacing: -.035em; }
+.risk-gauge { position: relative; display: grid; place-items: center; width: clamp(49px, 13cqw, 96px); aspect-ratio: 1; }
 .risk-gauge canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.risk-gauge output { font-size: clamp(12px, 2.48vw, 27px); line-height: 1; }
-.summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(9px, 2.55vw, 27px); margin-top: clamp(12px, 2.5vw, 27px); }
+.risk-gauge output { font-size: clamp(12px, 3.3cqw, 25px); line-height: 1; }
+.summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(9px, 2.7cqw, 22px); margin-top: clamp(11px, 3cqw, 24px); }
 .instrument {
-  min-width: 0; min-height: clamp(170px, 27.2vw, 294px); display: grid;
-  grid-template-columns: .98fr 1.02fr; gap: clamp(8px, 1.4vw, 15px);
-  border: 1px solid var(--rule); border-radius: clamp(17px, 3.9vw, 42px);
-  padding: clamp(12px, 2.5vw, 27px);
+  min-width: 0; min-height: clamp(136px, 35cqw, 230px); display: grid;
+  grid-template-columns: .98fr 1.02fr; gap: clamp(7px, 1.9cqw, 15px);
+  border: 1px solid var(--rule); border-radius: clamp(17px, 4.3cqw, 33px);
+  padding: clamp(11px, 3cqw, 24px);
 }
 .instrument-graphic { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-width: 0; }
-.instrument h2 { font-size: clamp(12px, 2vw, 21px); line-height: 1.2; text-transform: uppercase; }
-.instrument p { font-size: clamp(10px, 1.7vw, 18px); color: var(--muted); line-height: 1.2; margin-top: 2px; }
+.instrument h2 { font-size: clamp(12px, 2.8cqw, 19px); line-height: 1.2; text-transform: uppercase; }
+.instrument p { font-size: clamp(10px, 2.25cqw, 16px); color: var(--muted); line-height: 1.2; margin-top: 2px; }
 .instrument canvas { width: min(100%, 152px); height: auto; display: block; }
 .instrument dl { display: grid; align-content: space-between; gap: 9px; }
-.instrument dt { font-size: clamp(10px, 1.85vw, 20px); line-height: 1; text-transform: uppercase; letter-spacing: -.04em; }
-.instrument dd { font-size: clamp(20px, 3.9vw, 42px); line-height: 1.16; letter-spacing: -.075em; }
-.quote-log { margin: clamp(14px, 2.35vw, 25px) 0 0; }
+.instrument dt { font-size: clamp(10px, 2.35cqw, 17px); line-height: 1; text-transform: uppercase; letter-spacing: -.04em; }
+.instrument dd { font-size: clamp(19px, 5.1cqw, 34px); line-height: 1.16; letter-spacing: -.075em; }
+.quote-log { margin: clamp(14px, 3cqw, 24px) 0 0; }
 .log-head { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; padding-bottom: 8px; }
-.log-head h2, .log-head button { font-size: clamp(11px, 1.9vw, 20px); }
+.log-head h2, .log-head button { font-size: clamp(11px, 2.6cqw, 18px); }
 .log-head h2 { color: var(--muted); font-weight: 400; }
 .log-head button, .date-button { border: 0; padding: 0; text-align: left; text-transform: uppercase; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
-.log-table { table-layout: fixed; font-size: clamp(10px, 2.45vw, 26px); letter-spacing: -.045em; }
+.log-table { table-layout: fixed; font-size: clamp(10px, 3.05cqw, 23px); letter-spacing: -.045em; }
 .log-table tr { border-top: 1px solid var(--rule); }
 .log-table tr:last-child { border-bottom: 1px solid var(--rule); }
-.log-table td { height: clamp(35px, 6.4vw, 69px); padding: 3px 0; white-space: nowrap; }
+.log-table td { height: clamp(35px, 7.9cqw, 58px); padding: 3px 0; white-space: nowrap; }
 .log-table tr[aria-current="date"] { font-weight: 700; }
 .log-table td:last-child { text-align: right; }
 .log-table col:nth-child(1) { width: 23%; }
@@ -99,35 +102,56 @@ table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .log-table col:nth-child(5) { width: 14%; }
 .alert-pill {
   display: inline-flex; align-items: center; justify-content: space-between; flex-direction: row-reverse;
-  width: clamp(40px, 9.55vw, 102px); padding: clamp(2px, .36vw, 4px); border-radius: 999px;
-  background: var(--ink); color: var(--paper); font-weight: 400; font-size: clamp(8px, 1.65vw, 17px);
+  width: clamp(39px, 11.4cqw, 84px); padding: clamp(2px, .36vw, 4px); border-radius: 999px;
+  background: var(--ink); color: var(--paper); font-weight: 400; font-size: clamp(8px, 1.95cqw, 15px);
 }
 .alert-pill::after { content: ""; border-radius: 50%; width: 43%; aspect-ratio: 1; background: var(--paper); }
 .alert-pill[data-active="true"] { flex-direction: row; background: var(--accent); padding-left: .66em; }
 .alert-pill[data-active="false"] { padding-right: .52em; }
+.filter-panel { border-block: 1px solid var(--rule); padding: 12px 0 15px; margin-bottom: clamp(18px, 2.4vw, 34px); scroll-margin-top: 12px; }
+.filter-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.filter-heading h2 { font-size: 18px; font-weight: 600; letter-spacing: -.045em; }
+.reset-button { padding: 6px 11px; border: 1px solid var(--rule); border-radius: 999px; font-size: 12px; }
+.reset-button:hover { border-color: var(--accent); color: var(--accent); }
+.filter-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 20px; align-items: end; }
+.explanation { padding: clamp(15px, 2vw, 26px); }
+.explanation h2 { font: 600 clamp(19px, 2vw, 27px)/1.2 var(--mono); letter-spacing: -.045em; }
+.explanation p {
+  margin: 9px 0 0; color: var(--ink); max-width: 72ch;
+  font: clamp(14px, 1.15vw, 16px)/1.48 system-ui, sans-serif;
+}
+.explanation .explanation-context { color: var(--muted); font-size: 13px; }
+.timeline-title { margin: 12px 16px 0; font-size: 17px; font-weight: 600; letter-spacing: -.035em; }
 .detail-section { margin-top: clamp(28px, 5.75vw, 62px); scroll-margin-top: 18px; }
 .detail-section > h2 { margin-bottom: 14px; font-size: clamp(21px, 3vw, 32px); letter-spacing: -.055em; }
-.controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.controls { display: grid; grid-template-columns: 1.2fr 1.25fr .9fr .8fr; gap: 12px; }
 .controls label, .sliders label { display: grid; gap: 5px; font-size: 13px; }
-select { background: var(--paper); width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; font-size: 13px; }
-.sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 14px; }
+select { background: var(--paper); width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; font-size: 13px; min-height: 36px; }
+.sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .sliders input { width: 100%; accent-color: var(--accent); }
 .sliders output { color: var(--accent); }
 .panel { min-width: 0; border: 1px solid var(--rule); border-radius: 20px; }
 .panel h3, .panel p { margin: 14px 16px 0; }
 .panel h3 { font-size: 17px; }
 .muted, .panel p, footer { color: var(--muted); font-size: 13px; }
-.timeline-note { margin-top: 9px; }
 .table-wrap { overflow-x: auto; }
 .scores { min-width: 620px; }
 .scores caption { padding: 10px 12px; color: var(--muted); text-align: left; font-size: 13px; }
 .scores td, .scores th { padding: 8px 12px; text-align: left; border-top: 1px solid var(--track); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 footer { margin-top: 34px; }
+@media (min-width: 1180px) {
+  #diagnostics .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 975px) {
+  .filter-grid { grid-template-columns: 1fr; gap: 13px; }
+  .landscape { grid-template-columns: 1fr; }
+}
 @media (max-width: 680px) {
   .menu-button { width: 34px; height: 34px; gap: 6px; }
   .grid { grid-template-columns: 1fr; }
   .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sliders { gap: 12px; }
 }
 @media (max-width: 410px) {
   .frame { padding: 17px; }
@@ -152,7 +176,23 @@ footer { margin-top: 34px; }
   </div>
 </header>
 <main>
-  <section aria-label="Selected quote">
+  <section class="filter-panel" id="replay" aria-labelledby="filter-title">
+    <div class="filter-heading"><h2 id="filter-title">Replay controls</h2><button class="reset-button" id="reset" type="button">Reset all controls</button></div>
+    <div class="filter-grid">
+      <div class="controls">
+        <label>Data sample<select id="sample"></select></label>
+        <label>Price target<select id="target"><option value="basis">New York basis</option><option value="ny">New York spot price</option></select></label>
+        <label>Forecast horizon<select id="horizon"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option></select></label>
+        <label>Winter ending<select id="winter"></select></label>
+      </div>
+      <div class="sliders">
+        <label><span>Alert threshold <output id="level"></output></span><input id="threshold" type="range" min="1" max="85" value="20"></label>
+        <label><span>Quote date <output id="position"></output></span><input id="scrub" type="range" min="1" max="1" value="1"></label>
+      </div>
+    </div>
+  </section>
+  <div class="landscape">
+  <section class="quote-overview" aria-label="Selected quote">
     <div class="readout">
       <div class="readout-value">
         <button class="round-button" id="previous-quote" type="button" aria-label="Previous quote">−</button>
@@ -184,21 +224,20 @@ footer { margin-top: 34px; }
       </table>
     </div>
   </section>
-  <section class="detail-section" id="replay">
-    <h2>Replay controls</h2>
-    <div class="controls">
-      <label>Data sample<select id="sample"></select></label>
-      <label>Price target<select id="target"><option value="basis">New York basis</option><option value="ny">New York spot price</option></select></label>
-      <label>Forecast horizon<select id="horizon"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option></select></label>
-      <label>Winter ending<select id="winter"></select></label>
-    </div>
-    <div class="sliders">
-      <label><span>Alert threshold <output id="level"></output></span><input id="threshold" type="range" min="1" max="85" value="20"></label>
-      <label><span>Reveal quote dates <output id="position"></output></span><input id="scrub" type="range" min="1" max="1" value="1"></label>
-    </div>
-    <div class="panel"><div id="timeline" aria-label="Price and forecast probability timeline"></div></div>
-    <p class="muted timeline-note">Drag to zoom. Hover over a probability to see its issue date. Alerts use the most detailed model in the active sample.</p>
-  </section>
+  <div class="story">
+    <section class="panel explanation" aria-labelledby="explanation-title">
+      <h2 id="explanation-title">What the numbers mean</h2>
+      <p id="explanation-price"></p>
+      <p id="explanation-risk"></p>
+      <p id="explanation-winter"></p>
+      <p class="explanation-context" id="explanation-context"></p>
+    </section>
+    <section class="panel" aria-labelledby="timeline-title">
+      <h2 class="timeline-title" id="timeline-title">Price and spike risk</h2>
+      <div id="timeline" aria-label="Price and forecast probability timeline"></div>
+    </section>
+  </div>
+  </div>
   <section class="detail-section" id="diagnostics">
     <h2>Forecast diagnostics</h2>
     <div class="table-wrap panel"><table class="scores" id="scores"></table></div>
@@ -225,16 +264,21 @@ const opts={displaylogo:false,responsive:true,scrollZoom:false};
 const order=['Seasonal baseline','Weather + storage','Weather forecast revisions','Weather + pipeline'];
 const samples=[...new Set(Object.keys(replay).map(k=>k.split('|')[0]))];
 $('sample').replaceChildren(...samples.map(s=>new Option(s,s)));
-if(samples.includes('Archived forecasts')) $('sample').value='Archived forecasts';
-$('threshold').value=__THRESHOLD__*100;
-function syncWinters(){
+const defaults={
+  sample:samples.includes('Archived forecasts')?'Archived forecasts':samples[0],
+  target:'basis', horizon:'1', threshold:Math.round(__THRESHOLD__*100)
+};
+function syncWinters(keepCurrent=true){
   const prefix=[$('sample').value,$('target').value,$('horizon').value].join('|')+'|';
   const years=Object.keys(replay).filter(k=>k.startsWith(prefix)).map(k=>k.split('|')[3]).sort().reverse();
   const previous=$('winter').value;
   $('winter').replaceChildren(...years.map(y=>new Option(y,y)));
-  if(years.includes(previous)) $('winter').value=previous;
+  if(keepCurrent&&years.includes(previous)) $('winter').value=previous;
 }
-const ink='#252822', rule='#666d63', track='#b9c2b5', accent='#446655', paper='#e8eee1';
+const theme=getComputedStyle(document.documentElement);
+const ink=theme.getPropertyValue('--ink').trim(), rule=theme.getPropertyValue('--rule').trim();
+const track=theme.getPropertyValue('--track').trim(), accent=theme.getPropertyValue('--accent').trim();
+const paper=theme.getPropertyValue('--paper').trim();
 const mono='Menlo, Cascadia Mono, Courier New, monospace';
 const selectedKey=()=>['sample','target','horizon','winter'].map(id=>$(id).value).join('|');
 const fullDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
@@ -242,7 +286,16 @@ const shortDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',tim
 const percent=n=>Number.isFinite(n)?(n*100).toFixed(0)+'%':'—';
 const format=n=>Number.isFinite(n)?n.toFixed(2):'—';
 const price=n=>(n<0?'−':'')+'$'+format(Math.abs(n));
+const exactPercent=new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2});
+const readDate=(value,formatter=fullDate)=>formatter.format(new Date(value.slice(0,10)));
+const countLabel=(count,singular,plural=singular+'s')=>count+' '+(count===1?singular:plural);
+const modelDescriptions={
+  'Weather + storage':'This view uses local temperatures and regional gas storage.',
+  'Weather forecast revisions':'This view adds archived weather forecasts and changes to those forecasts.',
+  'Weather + pipeline':'This view adds available pipeline restrictions, capacity and regional prices.'
+};
 let player=null;
+let chartRevision=0;
 
 function setPlaying(active){
   $('play').setAttribute('aria-pressed', String(active));
@@ -315,10 +368,10 @@ function drawForecast(probability,threshold){
     context.stroke();
   });
 }
-function updateReadout(visible,target,horizon,threshold,totalQuotes){
+function updateReadout(visible,target,horizon,threshold,totalQuotes,counts){
   const current=visible.at(-1);
   $('current-date').dateTime=current.date.slice(0,10);
-  $('current-date').textContent=fullDate.format(new Date(current.date.slice(0,10)));
+  $('current-date').textContent=readDate(current.date);
   $('current-quote').textContent=price(current[target]);
   $('readout-market').textContent=target==='basis'?'New York basis':'New York spot price';
   $('readout-horizon').textContent=horizon+'-day spike forecast';
@@ -327,8 +380,8 @@ function updateReadout(visible,target,horizon,threshold,totalQuotes){
   $('cutoff-value').textContent=price(current.spike_threshold);
   $('quote-days').textContent=visible.length;
   $('peak-risk').textContent=percent(Math.max(...visible.map(row=>row.probability)));
-  $('spike-days').textContent=visible.filter(row=>row.spike).length;
-  $('false-alerts').textContent=visible.filter(row=>!row.spike&&row.probability>=threshold).length;
+  $('spike-days').textContent=counts.spikes;
+  $('false-alerts').textContent=counts.falseAlerts;
   $('previous-quote').disabled=visible.length<=1;
   $('next-quote').disabled=visible.length>=totalQuotes;
   drawRisk(current.probability);
@@ -337,12 +390,40 @@ function updateReadout(visible,target,horizon,threshold,totalQuotes){
   $('recent-quotes').innerHTML=visible.slice(-4).reverse().map((row,index)=>{
     const position=visible.length-index;
     const alert=row.probability>=threshold;
-    const quoteDate=shortDate.format(new Date(row.date.slice(0,10))).toUpperCase();
-    const issueDate=shortDate.format(new Date(row.issue_date.slice(0,10))).toUpperCase();
+    const quoteDate=readDate(row.date,shortDate).toUpperCase();
+    const issueDate=readDate(row.issue_date,shortDate).toUpperCase();
     return '<tr'+(index===0?' aria-current="date"':'')+'><td><button class="date-button" type="button" data-position="'+position+
       '">'+quoteDate+'</button></td><td>'+price(row[target])+'</td><td>'+percent(row.probability)+'</td><td>'+issueDate+
       '</td><td><span class="alert-pill" data-active="'+alert+'">'+(alert?'ON':'OFF')+'</span></td></tr>';
   }).join('');
+}
+function explainQuote(visible,target,horizon,threshold,winter,model,counts){
+  const quote=visible.at(-1);
+  const date=readDate(quote.date);
+  const spread=quote.basis;
+  const unit=' per million BTU';
+  let priceSummary;
+  if(target==='ny'){
+    priceSummary='On '+date+', gas in New York was '+price(quote.ny)+unit+
+      '. The U.S. benchmark, Henry Hub, was '+price(quote.henry)+'.';
+  }else if(spread===0){
+    priceSummary='On '+date+', New York and Henry Hub had the same quoted price. The difference between them is called basis.';
+  }else{
+    priceSummary='On '+date+', New York gas cost '+price(Math.abs(spread))+unit+
+      (spread>0?' more':' less')+' than the U.S. benchmark, Henry Hub. That difference is called basis.';
+  }
+  const limit=target==='basis'?'the New York premium':'the New York price';
+  const alerted=quote.probability>=threshold;
+  const outcome=(alerted?'The alert switched on':'The alert stayed off')+' at your '+percent(threshold)+
+    ' setting. The observed quote '+(quote.spike?'did':'did not')+' cross the spike cutoff.';
+  $('explanation-price').textContent=priceSummary;
+  $('explanation-risk').textContent='Looking '+countLabel(Number(horizon),'day')+
+    ' ahead, the model estimated a '+exactPercent.format(quote.probability)+' chance of '+limit+
+    ' exceeding '+price(quote.spike_threshold)+'. '+outcome;
+  $('explanation-winter').textContent='Of the '+countLabel(visible.length,'quote')+' shown for the winter ending in '+winter+
+    ', '+countLabel(counts.spikes,'quote')+' crossed the cutoff and '+countLabel(counts.falseAlerts,'alert')+
+    ' fired without a spike.';
+  $('explanation-context').textContent=modelDescriptions[model]||'This view uses the typical spike rate for the season.';
 }
 function update(){
   const [sample,target,horizon,winter]=['sample','target','horizon','winter'].map(id=>$(id).value);
@@ -356,8 +437,10 @@ function update(){
   scrub.max=daily.length;
   const visible=daily.slice(0,last);
   const visibleSpikes=visible.filter(r=>r.spike), visibleAlerts=visible.filter(r=>r.probability>=p);
+  const counts={spikes:visibleSpikes.length,falseAlerts:visibleAlerts.filter(row=>!row.spike).length};
   $('position').value=visible.at(-1).date.slice(0,10);
-  updateReadout(visible,target,horizon,p,daily.length);
+  updateReadout(visible,target,horizon,p,daily.length,counts);
+  explainQuote(visible,target,horizon,p,winter,focus,counts);
   const x=visible.map(r=>r.date), targetLabel=target==='basis'?'New York basis':'New York spot price';
   const traces=[
     {x,y:visible.map(r=>r[target]),name:targetLabel,type:'scatter',mode:'lines',line:{color:ink,width:2},hovertemplate:'%{x|%b %d}<br>$%{y:.2f}<extra></extra>'},
@@ -373,12 +456,12 @@ function update(){
   traces.push({x:visibleAlerts.map(r=>r.date),y:visibleAlerts.map(r=>r.probability),type:'scatter',mode:'markers',yaxis:'y2',
     name:'Alert',marker:{color:accent,size:8,symbol:'triangle-up'}});
   Plotly.react('timeline',traces,{template:figures[0].layout.template,paper_bgcolor:paper,plot_bgcolor:paper,
-    font:{color:ink,family:mono,size:12},height:530,margin:{l:62,r:22,t:24,b:112},
+    font:{color:ink,family:mono,size:12},height:410,margin:{l:58,r:18,t:18,b:103},
     yaxis:{domain:[.52,1],title:'$/MMBtu',gridcolor:track},
     yaxis2:{domain:[0,.41],title:'Spike probability',tickformat:'.0%',range:[0,1],gridcolor:track},
     xaxis:{anchor:'y2',gridcolor:track,title:'Quote date',range:[daily[0].date,daily.at(-1).date]},hovermode:'x unified',
     legend:{orientation:'h',y:-.22},shapes:[{type:'line',xref:'paper',x0:0,x1:1,yref:'y2',y0:p,y1:p,line:{color:accent,dash:'dot'}}],
-    uirevision:[sample,target,horizon,winter].join('|')},opts);
+    uirevision:selectedKey()+'|'+chartRevision},opts);
   const rows=scores.filter(r=>r.sample===sample&&r.target===target&&r.horizon===Number(horizon));
   $('scores').innerHTML='<caption>All held-out winters in the selected sample and horizon. Timing metrics use the fixed 20% alert threshold.</caption>'+
   '<thead><tr><th>Model</th><th>Quote days</th><th>Brier</th><th>Episodes warned</th><th>Median lead</th><th>False alerts / winter</th></tr></thead><tbody>'+
@@ -401,7 +484,10 @@ $('previous-quote').addEventListener('click',()=>moveTo(Number($('scrub').value)
 $('next-quote').addEventListener('click',()=>moveTo(Number($('scrub').value)+1));
 $('recent-quotes').addEventListener('click',event=>{
   const date=event.target.closest('button[data-position]');
-  if(date) moveTo(Number(date.dataset.position));
+  if(date){
+    moveTo(Number(date.dataset.position));
+    $('recent-quotes').querySelector('button')?.focus();
+  }
 });
 function toggleMenu(open){
   $('menu').setAttribute('aria-expanded',String(open));
@@ -429,6 +515,17 @@ $('play').addEventListener('click',()=>{
     update();
   },230);
 });
-syncWinters();endOfWinter();
-figures.forEach((fig,index)=>Plotly.newPlot('fig'+index,fig.data,fig.layout,opts));
+function resetDashboard(){
+  toggleMenu(false);
+  for(const [name,value] of Object.entries(defaults)) $(name).value=value;
+  syncWinters(false);
+  chartRevision+=1;
+  endOfWinter();
+  figures.forEach((fig,index)=>{
+    const original=structuredClone(fig);
+    Plotly.newPlot('fig'+index,original.data,original.layout,opts);
+  });
+}
+$('reset').addEventListener('click',resetDashboard);
+resetDashboard();
 </script></body></html>

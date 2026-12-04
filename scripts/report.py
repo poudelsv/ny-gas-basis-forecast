@@ -10,7 +10,7 @@ from plotly.offline import get_plotlyjs
 
 from scripts.model import OUTPUT, ALERT_THRESHOLD, alert_stats
 
-PAPER, INK, RULE, GRID, ACCENT = "#e8eee1", "#252822", "#666d63", "#b9c2b5", "#446655"
+PAPER, INK, RULE, GRID, ACCENT = "#ffffff", "#252822", "#666d63", "#c7cdc7", "#446655"
 COLORS = {"Seasonal baseline": RULE, "Weather + storage": INK,
           "Weather forecast revisions": ACCENT, "Weather + pipeline": INK}
 CHART_DASHES = {"Seasonal baseline": "dot", "Weather + storage": "dash",
