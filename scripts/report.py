@@ -10,8 +10,11 @@ from plotly.offline import get_plotlyjs
 
 from scripts.model import OUTPUT, ALERT_THRESHOLD, alert_stats
 
-COLORS = {"Seasonal baseline": "#8b9bb1", "Weather + storage": "#69d0ef",
-          "Weather forecast revisions": "#84e6b0", "Weather + pipeline": "#efb56e"}
+PAPER, INK, RULE, GRID, ACCENT = "#e8eee1", "#252822", "#666d63", "#b9c2b5", "#446655"
+COLORS = {"Seasonal baseline": RULE, "Weather + storage": INK,
+          "Weather forecast revisions": ACCENT, "Weather + pipeline": INK}
+CHART_DASHES = {"Seasonal baseline": "dot", "Weather + storage": "dash",
+                "Weather forecast revisions": "solid", "Weather + pipeline": "dashdot"}
 
 
 def static_charts(prices, scores):
@@ -35,18 +38,19 @@ def static_charts(prices, scores):
 
 
 def chart_layout(fig, height=340):
-    fig.update_layout(template="plotly_dark", paper_bgcolor="#101d2d", plot_bgcolor="#101d2d",
+    fig.update_layout(template="plotly_white", paper_bgcolor=PAPER, plot_bgcolor=PAPER,
+                      colorway=[INK, ACCENT, RULE],
                       margin=dict(l=58, r=25, t=35, b=57), height=height,
-                      font=dict(family="Arial", size=13, color="#e2eaf6"),
+                      font=dict(family="Menlo, Cascadia Mono, Courier New, monospace", size=12, color=INK),
                       legend=dict(orientation="h", y=-.17), hovermode="closest")
-    fig.update_xaxes(gridcolor="#23334a")
-    fig.update_yaxes(gridcolor="#23334a")
+    fig.update_xaxes(gridcolor=GRID)
+    fig.update_yaxes(gridcolor=GRID)
     return fig
 
 
 def charts(prices, predictions, scores, seasonal):
     coverage = prices[prices.date.dt.month.isin([11, 12, 1, 2, 3])].groupby("winter").size()
-    history = chart_layout(go.Figure(go.Bar(x=coverage.index, y=coverage, marker_color="#69d0ef")))
+    history = chart_layout(go.Figure(go.Bar(x=coverage.index, y=coverage, marker_color=INK)))
     history.update_yaxes(title="Matched quote dates")
     history.update_xaxes(title="Winter ending year", dtick=1)
 
@@ -54,14 +58,14 @@ def charts(prices, predictions, scores, seasonal):
     subset = predictions[(predictions["sample"].eq(sample)) & predictions.target.eq("basis") &
                          predictions.horizon.eq(1)]
     calibration = chart_layout(go.Figure())
-    calibration.add_scatter(x=[0, 1], y=[0, 1], line=dict(dash="dot", color="#526883"),
+    calibration.add_scatter(x=[0, 1], y=[0, 1], line=dict(dash="dot", color=RULE),
                             name="Perfect calibration")
     for model, group in subset.groupby("model", sort=False):
         buckets = pd.cut(group.probability, bins=[0, .025, .05, .1, .2, .4, .6, 1], include_lowest=True)
         points = group.groupby(buckets, observed=True).agg(p=("probability", "mean"),
                                                          rate=("spike", "mean"), n=("spike", "size"))
         calibration.add_scatter(x=points.p, y=points.rate, mode="lines+markers", customdata=points.n,
-                                name=model, line_color=COLORS[model],
+                                name=model, line_color=COLORS[model], line_dash=CHART_DASHES[model],
                                 hovertemplate="Forecast %{x:.1%}<br>Observed %{y:.1%}<br>%{customdata} quotes")
     calibration.update_xaxes(title="Mean forecast", tickformat=".0%")
     calibration.update_yaxes(title="Observed spike frequency", tickformat=".0%")
@@ -85,9 +89,9 @@ def charts(prices, predictions, scores, seasonal):
         comparison = subset[subset.model.eq(focus)].dropna(subset=["target_weather_error"])
         for label, group in comparison.groupby("spike"):
             error.add_box(y=group.target_weather_error, name="Spike" if label else "Other quotes",
-                          marker_color="#efb56e" if label else "#69d0ef", boxpoints=False)
+                          marker_color=ACCENT if label else INK, boxpoints=False)
     error.update_yaxes(title="Realized NYC HDD minus forecast HDD")
-    error.add_hline(y=0, line_color="#526883", line_dash="dot")
+    error.add_hline(y=0, line_color=RULE, line_dash="dot")
 
     enso = chart_layout(go.Figure())
     if not seasonal.empty:

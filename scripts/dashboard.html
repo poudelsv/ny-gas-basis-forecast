@@ -1,49 +1,223 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New York Winter Gas Risk</title>
 <style>
-:root{color-scheme:dark;--bg:#09131f;--surface:#101d2d;--edge:#293b51;--text:#e7eef8;--muted:#a9b9cd;--mint:#84e6b0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
-main,header>div{width:min(1180px,calc(100% - 36px));margin:auto}header{background:radial-gradient(ellipse at 85% 0%,#1a4052,transparent 60%),#0f1e2f;border-bottom:1px solid var(--edge);padding:54px 0 40px}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,7vw,76px);line-height:1;letter-spacing:-.06em;max-width:820px}
-h2{font-size:29px;letter-spacing:-.03em}h3{font-size:19px}.subtitle{margin-top:18px;color:var(--muted);max-width:680px}
-nav{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap}a{color:var(--mint)}section{margin:36px 0 52px}.muted,small{color:var(--muted)}
-.controls{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:12px;margin:20px 0}
-label{display:grid;gap:5px;color:var(--muted);font-size:13px}select,input{width:100%}select{background:var(--surface);border:1px solid var(--edge);color:var(--text);padding:9px;border-radius:6px;font:inherit}
-.cards,.grid{display:grid;gap:14px}.cards{grid-template-columns:repeat(4,1fr);margin-bottom:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
-.card,.panel{background:var(--surface);border:1px solid var(--edge);border-radius:10px;min-width:0}.card{padding:12px 15px}
-.card strong{display:block;font-size:26px;font-variant-numeric:tabular-nums}.panel h3,.panel p{margin:13px 16px 0}
-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}td,th{padding:8px 12px;text-align:left;border-bottom:1px solid var(--edge)}.table-wrap{overflow:auto;margin-top:12px}
-.playback{display:flex;gap:16px;align-items:center;margin:0 0 14px}.playback button{background:#84e6b0;color:#101d2d;border:0;border-radius:6px;padding:8px 12px;font:inherit;font-weight:650;white-space:nowrap;cursor:pointer}.playback label{flex:1}
-footer{padding:0 0 34px;color:var(--muted)}:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-@media(max-width:760px){.controls,.cards,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .panel{grid-column:1/-1}}
-</style><script>__PLOTLY__</script></head>
-<body><header><div><h1>New York winter gas risk</h1>
-<p class="subtitle">Replay historical spike forecasts for Transco Zone 6 NY. Switch horizons and markets to see when warnings appeared and what happened next.</p>
-<nav aria-label="Report"><a href="#replay">Winter replay</a><a href="#diagnostics">Forecast diagnostics</a><a href="#coverage">Data and ENSO</a></nav>
-</div></header><main>
-<section id="replay"><h2>Winter replay</h2>
-<div class="controls">
-<label>Data sample<select id="sample"></select></label><label>Price target<select id="target"><option value="basis">New York basis</option><option value="ny">New York spot price</option></select></label>
-<label>Forecast horizon<select id="horizon"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option></select></label>
-<label>Winter ending<select id="winter"></select></label>
-<label>Alert threshold <output id="level"></output><input id="threshold" type="range" min="1" max="85" value="20"></label>
-</div><div class="playback"><button id="play" type="button">Play replay</button><label>Reveal quote dates <output id="position"></output><input id="scrub" type="range" min="1" max="1" value="1"></label></div><div class="cards" id="cards" aria-live="polite"></div>
-<div class="panel"><div id="timeline" aria-label="Price and forecast probability timeline"></div></div>
-<p class="muted" style="margin-top:10px">Select a date range to zoom. Hover over a probability to see when the forecast was issued. Alerts follow the selected threshold and use the most detailed model in the active sample.</p>
-</section>
-<section id="diagnostics"><h2>Forecast diagnostics</h2><div class="table-wrap panel"><table id="scores"></table></div>
-<div class="grid">
-<div class="panel"><h3>Probability calibration</h3><p class="muted">One-day basis forecasts on matching quote dates.</p><div id="fig1"></div></div>
-<div class="panel"><h3>Warning trade-off</h3><p class="muted">Each point applies a different alert threshold.</p><div id="fig2"></div></div>
-<div class="panel"><h3>Realized temperature forecast errors</h3><p class="muted">Positive values mean colder than forecast. These target-day errors are available after the event.</p><div id="fig3"></div></div>
-</div></section>
-<section id="coverage"><h2>Data and ENSO</h2><div class="grid">
-<div class="panel"><h3>Winter price coverage</h3><p class="muted">Matched quotes recovered from the EIA archive.</p><div id="fig0"></div></div>
-<div class="panel"><h3>Prewinter El Niño sensitivity</h3><p class="muted">Retrospective seasonal comparison using the revised NOAA index.</p><div id="fig4"></div></div>
-</div></section>
-<footer>Historical backtest. Dates follow the EIA archive’s paired quote labels. Appalachian temperatures proxy for freeze exposure. Pipeline features appear when timestamped snapshots are supplied.<br>Sources: <a href="https://www.eia.gov/naturalgas/weekly/includes/archive.php">EIA Natural Gas Weekly Update</a>, <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">NOAA station observations</a>, <a href="https://open-meteo.com/en/docs/previous-runs-api">archived forecasts by Open-Meteo</a> (<a href="https://open-meteo.com/en/license">CC BY 4.0</a>, transformed into daily features), and <a href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt">NOAA Oceanic Niño Index</a>.</footer></main>
+:root {
+  color-scheme: light;
+  --paper: #e8eee1;
+  --ink: #252822;
+  --muted: #575d54;
+  --rule: #666d63;
+  --track: #b9c2b5;
+  --accent: #446655;
+  --mono: "IBM Plex Mono", "Menlo", "Cascadia Mono", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 var(--mono); }
+button, select, input { color: inherit; font: inherit; }
+button, select, summary { cursor: pointer; }
+button:disabled { cursor: default; opacity: .34; }
+button { background: none; }
+a { color: var(--accent); text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+[hidden] { display: none !important; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.frame {
+  width: min(1022px, calc(100% - clamp(16px, 6.1vw, 66px)));
+  margin: clamp(8px, 2.7vw, 29px) auto;
+  padding: clamp(18px, 5.55vw, 60px);
+  border: 1px solid var(--rule);
+  border-radius: clamp(24px, 6.5vw, 71px);
+}
+.status, .title-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.status { line-height: 1; font-size: clamp(12px, 2.5vw, 27px); margin: 0 0 clamp(24px, 4.35vw, 47px); }
+.status-label { display: inline-flex; align-items: center; gap: .55em; font-size: .61em; letter-spacing: -.015em; }
+.status-label::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: var(--accent); }
+.title-row { position: relative; margin-bottom: clamp(16px, 3vw, 33px); }
+h1 { font-size: clamp(29px, 6.65vw, 72px); font-weight: 400; line-height: 1; letter-spacing: -.075em; }
+.menu-button { flex: none; display: grid; place-content: center; gap: 11px; width: 62px; height: 56px; padding: 4px; border: 0; }
+.menu-button span { width: clamp(24px, 5.2vw, 56px); height: 2px; background: currentColor; }
+.report-nav {
+  position: absolute; z-index: 3; top: calc(100% + 9px); right: 0;
+  display: grid; gap: 10px; padding: 15px 19px; border: 1px solid var(--rule);
+  border-radius: 16px; background: var(--paper); font-size: 15px;
+}
+.readout {
+  display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, .91fr) auto;
+  align-items: center; gap: clamp(10px, 2.35vw, 25px);
+  min-height: clamp(72px, 11.1vw, 120px); padding: 5px 8px 5px clamp(12px, 2.65vw, 29px);
+  border: 1px solid var(--rule); border-radius: 999px;
+}
+.readout-value { display: flex; justify-content: space-between; align-items: center; gap: clamp(8px, 1.65vw, 18px); }
+.quote-value { font-size: clamp(27px, 6.1vw, 66px); letter-spacing: -.075em; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.round-button {
+  display: grid; flex: none; place-items: center; padding: 0;
+  width: clamp(24px, 3.85vw, 42px); height: clamp(24px, 3.85vw, 42px); border: 1px solid;
+  border-radius: 50%; font-size: clamp(18px, 2.5vw, 27px); line-height: 1;
+}
+.readout-text { font-size: clamp(11px, 2.3vw, 25px); line-height: 1.22; letter-spacing: -.035em; }
+.risk-gauge { position: relative; display: grid; place-items: center; width: clamp(55px, 9.9vw, 107px); aspect-ratio: 1; }
+.risk-gauge canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.risk-gauge output { font-size: clamp(12px, 2.48vw, 27px); line-height: 1; }
+.summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(9px, 2.55vw, 27px); margin-top: clamp(12px, 2.5vw, 27px); }
+.instrument {
+  min-width: 0; min-height: clamp(170px, 27.2vw, 294px); display: grid;
+  grid-template-columns: .98fr 1.02fr; gap: clamp(8px, 1.4vw, 15px);
+  border: 1px solid var(--rule); border-radius: clamp(17px, 3.9vw, 42px);
+  padding: clamp(12px, 2.5vw, 27px);
+}
+.instrument-graphic { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-width: 0; }
+.instrument h2 { font-size: clamp(12px, 2vw, 21px); line-height: 1.2; text-transform: uppercase; }
+.instrument p { font-size: clamp(10px, 1.7vw, 18px); color: var(--muted); line-height: 1.2; margin-top: 2px; }
+.instrument canvas { width: min(100%, 152px); height: auto; display: block; }
+.instrument dl { display: grid; align-content: space-between; gap: 9px; }
+.instrument dt { font-size: clamp(10px, 1.85vw, 20px); line-height: 1; text-transform: uppercase; letter-spacing: -.04em; }
+.instrument dd { font-size: clamp(20px, 3.9vw, 42px); line-height: 1.16; letter-spacing: -.075em; }
+.quote-log { margin: clamp(14px, 2.35vw, 25px) 0 0; }
+.log-head { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; padding-bottom: 8px; }
+.log-head h2, .log-head button { font-size: clamp(11px, 1.9vw, 20px); }
+.log-head h2 { color: var(--muted); font-weight: 400; }
+.log-head button, .date-button { border: 0; padding: 0; text-align: left; text-transform: uppercase; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.log-table { table-layout: fixed; font-size: clamp(10px, 2.45vw, 26px); letter-spacing: -.045em; }
+.log-table tr { border-top: 1px solid var(--rule); }
+.log-table tr:last-child { border-bottom: 1px solid var(--rule); }
+.log-table td { height: clamp(35px, 6.4vw, 69px); padding: 3px 0; white-space: nowrap; }
+.log-table tr[aria-current="date"] { font-weight: 700; }
+.log-table td:last-child { text-align: right; }
+.log-table col:nth-child(1) { width: 23%; }
+.log-table col:nth-child(2) { width: 15%; }
+.log-table col:nth-child(3) { width: 23%; }
+.log-table col:nth-child(4) { width: 25%; }
+.log-table col:nth-child(5) { width: 14%; }
+.alert-pill {
+  display: inline-flex; align-items: center; justify-content: space-between; flex-direction: row-reverse;
+  width: clamp(40px, 9.55vw, 102px); padding: clamp(2px, .36vw, 4px); border-radius: 999px;
+  background: var(--ink); color: var(--paper); font-weight: 400; font-size: clamp(8px, 1.65vw, 17px);
+}
+.alert-pill::after { content: ""; border-radius: 50%; width: 43%; aspect-ratio: 1; background: var(--paper); }
+.alert-pill[data-active="true"] { flex-direction: row; background: var(--accent); padding-left: .66em; }
+.alert-pill[data-active="false"] { padding-right: .52em; }
+.detail-section { margin-top: clamp(28px, 5.75vw, 62px); scroll-margin-top: 18px; }
+.detail-section > h2 { margin-bottom: 14px; font-size: clamp(21px, 3vw, 32px); letter-spacing: -.055em; }
+.controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.controls label, .sliders label { display: grid; gap: 5px; font-size: 13px; }
+select { background: var(--paper); width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; font-size: 13px; }
+.sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 14px; }
+.sliders input { width: 100%; accent-color: var(--accent); }
+.sliders output { color: var(--accent); }
+.panel { min-width: 0; border: 1px solid var(--rule); border-radius: 20px; }
+.panel h3, .panel p { margin: 14px 16px 0; }
+.panel h3 { font-size: 17px; }
+.muted, .panel p, footer { color: var(--muted); font-size: 13px; }
+.timeline-note { margin-top: 9px; }
+.table-wrap { overflow-x: auto; }
+.scores { min-width: 620px; }
+.scores caption { padding: 10px 12px; color: var(--muted); text-align: left; font-size: 13px; }
+.scores td, .scores th { padding: 8px 12px; text-align: left; border-top: 1px solid var(--track); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+footer { margin-top: 34px; }
+@media (max-width: 680px) {
+  .menu-button { width: 34px; height: 34px; gap: 6px; }
+  .grid { grid-template-columns: 1fr; }
+  .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 410px) {
+  .frame { padding: 17px; }
+  .readout { gap: 6px; }
+  .readout-value { gap: 5px; }
+  .quote-value { font-size: 24px; }
+  .readout-text { font-size: 10px; }
+  .instrument { padding: 10px; }
+  .instrument dt { font-size: 9px; }
+}
+</style>
+<script>__PLOTLY__</script>
+</head>
+<body>
+<div class="frame">
+<header>
+  <div class="status"><time id="current-date"></time><span class="status-label">HISTORICAL REPLAY</span></div>
+  <div class="title-row">
+    <h1>Winter Gas Risk</h1>
+    <button class="menu-button" id="menu" type="button" aria-label="Dashboard navigation" aria-controls="report-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="report-nav" id="report-nav" aria-label="Dashboard" hidden><a href="#replay">Replay controls</a><a href="#diagnostics">Forecast diagnostics</a><a href="#coverage">Data and ENSO</a></nav>
+  </div>
+</header>
+<main>
+  <section aria-label="Selected quote">
+    <div class="readout">
+      <div class="readout-value">
+        <button class="round-button" id="previous-quote" type="button" aria-label="Previous quote">−</button>
+        <output class="quote-value" id="current-quote" aria-label="Selected quote in dollars per MMBtu"></output>
+        <button class="round-button" id="next-quote" type="button" aria-label="Next quote">+</button>
+      </div>
+      <p class="readout-text"><span id="readout-market">New York basis</span><br><span id="readout-horizon">1-day spike forecast</span></p>
+      <div class="risk-gauge">
+        <canvas id="risk-ring" width="216" height="216" aria-hidden="true"></canvas>
+        <output id="current-risk" aria-label="Forecast spike probability"></output>
+      </div>
+    </div>
+    <div class="summary-grid">
+      <article class="instrument">
+        <div class="instrument-graphic"><div><h2>Market</h2><p>$/MMBtu</p></div><canvas id="market-mini" width="304" height="250" aria-hidden="true"></canvas></div>
+        <dl><div><dt>Henry Hub</dt><dd id="henry-value"></dd></div><div><dt>Spike cutoff</dt><dd id="cutoff-value"></dd></div><div><dt>Quote days</dt><dd id="quote-days"></dd></div></dl>
+      </article>
+      <article class="instrument">
+        <div class="instrument-graphic"><div><h2>Forecast</h2><p>Risk / threshold</p></div><canvas id="forecast-mini" width="304" height="250" aria-hidden="true"></canvas></div>
+        <dl><div><dt>Peak risk</dt><dd id="peak-risk"></dd></div><div><dt>Spike days</dt><dd id="spike-days"></dd></div><div><dt>False alerts</dt><dd id="false-alerts"></dd></div></dl>
+      </article>
+    </div>
+    <div class="quote-log">
+      <div class="log-head"><button id="play" type="button" aria-pressed="false">+ Play replay</button><h2>Recent quotes</h2></div>
+      <table class="log-table" aria-label="Recent quote dates and forecast alerts">
+        <colgroup><col><col><col><col><col></colgroup>
+        <thead class="visually-hidden"><tr><th>Quote date</th><th>Price</th><th>Spike probability</th><th>Forecast issued</th><th>Alert active</th></tr></thead>
+        <tbody id="recent-quotes"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="detail-section" id="replay">
+    <h2>Replay controls</h2>
+    <div class="controls">
+      <label>Data sample<select id="sample"></select></label>
+      <label>Price target<select id="target"><option value="basis">New York basis</option><option value="ny">New York spot price</option></select></label>
+      <label>Forecast horizon<select id="horizon"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option></select></label>
+      <label>Winter ending<select id="winter"></select></label>
+    </div>
+    <div class="sliders">
+      <label><span>Alert threshold <output id="level"></output></span><input id="threshold" type="range" min="1" max="85" value="20"></label>
+      <label><span>Reveal quote dates <output id="position"></output></span><input id="scrub" type="range" min="1" max="1" value="1"></label>
+    </div>
+    <div class="panel"><div id="timeline" aria-label="Price and forecast probability timeline"></div></div>
+    <p class="muted timeline-note">Drag to zoom. Hover over a probability to see its issue date. Alerts use the most detailed model in the active sample.</p>
+  </section>
+  <section class="detail-section" id="diagnostics">
+    <h2>Forecast diagnostics</h2>
+    <div class="table-wrap panel"><table class="scores" id="scores"></table></div>
+    <div class="grid">
+      <div class="panel"><h3>Probability calibration</h3><p>One-day basis forecasts on matching quote dates.</p><div id="fig1"></div></div>
+      <div class="panel"><h3>Warning trade-off</h3><p>Each point applies a different alert threshold.</p><div id="fig2"></div></div>
+      <div class="panel"><h3>Realized temperature forecast errors</h3><p>Positive values mean colder than forecast. Target-day errors are available after the event.</p><div id="fig3"></div></div>
+    </div>
+  </section>
+  <section class="detail-section" id="coverage">
+    <h2>Data and ENSO</h2>
+    <div class="grid">
+      <div class="panel"><h3>Winter price coverage</h3><p>Matched quotes recovered from the EIA archive.</p><div id="fig0"></div></div>
+      <div class="panel"><h3>Prewinter El Niño sensitivity</h3><p>Retrospective seasonal comparison using the revised NOAA index.</p><div id="fig4"></div></div>
+    </div>
+  </section>
+  <footer>Historical backtest. Dates follow the EIA archive’s paired quote labels. Appalachian temperatures proxy for freeze exposure. Pipeline features appear when timestamped snapshots are supplied.<br>Sources: <a href="https://www.eia.gov/naturalgas/weekly/includes/archive.php">EIA Natural Gas Weekly Update</a>, <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">NOAA station observations</a>, <a href="https://open-meteo.com/en/docs/previous-runs-api">archived forecasts by Open-Meteo</a> (<a href="https://open-meteo.com/en/license">CC BY 4.0</a>, transformed into daily features), and <a href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt">NOAA Oceanic Niño Index</a>.</footer>
+</main>
+</div>
 <script>
 const replay=__REPLAY__, scores=__SCORES__, colors=__COLORS__, figures=__FIGURES__;
 const $=id=>document.getElementById(id);
@@ -60,10 +234,116 @@ function syncWinters(){
   $('winter').replaceChildren(...years.map(y=>new Option(y,y)));
   if(years.includes(previous)) $('winter').value=previous;
 }
-let player=null;
-function stop(){if(player!==null) clearInterval(player);player=null;$('play').textContent='Play replay'}
+const ink='#252822', rule='#666d63', track='#b9c2b5', accent='#446655', paper='#e8eee1';
+const mono='Menlo, Cascadia Mono, Courier New, monospace';
+const selectedKey=()=>['sample','target','horizon','winter'].map(id=>$(id).value).join('|');
+const fullDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const shortDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 const percent=n=>Number.isFinite(n)?(n*100).toFixed(0)+'%':'—';
 const format=n=>Number.isFinite(n)?n.toFixed(2):'—';
+const price=n=>(n<0?'−':'')+'$'+format(Math.abs(n));
+let player=null;
+
+function setPlaying(active){
+  $('play').setAttribute('aria-pressed', String(active));
+  $('play').textContent=active?'− Pause replay':'+ Play replay';
+}
+function stop(){
+  if(player!==null) clearInterval(player);
+  player=null;
+  setPlaying(false);
+}
+function moveTo(position){
+  stop();
+  $('scrub').value=position;
+  update();
+}
+function drawRisk(probability){
+  const canvas=$('risk-ring'), size=canvas.width, context=canvas.getContext('2d');
+  const center=size/2, radius=center-9, start=-Math.PI/2;
+  context.clearRect(0,0,size,size);
+  context.lineWidth=12;
+  context.lineCap='round';
+  context.strokeStyle=track;
+  context.beginPath();
+  context.arc(center,center,radius,0,Math.PI*2);
+  context.stroke();
+  if(probability>0){
+    context.strokeStyle=ink;
+    context.beginPath();
+    context.arc(center,center,radius,start,start+Math.PI*2*probability);
+    context.stroke();
+  }
+}
+function drawMarket(rows,target){
+  const canvas=$('market-mini'), context=canvas.getContext('2d');
+  const quotes=rows.slice(-8).map(row=>row[target]);
+  const bottom=canvas.height-12, width=canvas.width/9;
+  const min=Math.min(...quotes), max=Math.max(...quotes);
+  context.clearRect(0,0,canvas.width,canvas.height);
+  context.strokeStyle=ink;
+  context.lineWidth=4;
+  quotes.forEach((quote,index)=>{
+    const x=8+index*width;
+    const height=48+(quote-min)/Math.max(max-min,.01)*(bottom-60);
+    context.beginPath();
+    context.roundRect(x,bottom-height,width-14,height,9);
+    context.stroke();
+  });
+}
+function drawForecast(probability,threshold){
+  const canvas=$('forecast-mini'), context=canvas.getContext('2d');
+  const top=12, bottom=canvas.height-12, height=bottom-top, width=100;
+  context.clearRect(0,0,canvas.width,canvas.height);
+  [probability,threshold].forEach((value,index)=>{
+    const x=7+index*125;
+    const fill=height*value;
+    context.fillStyle=track;
+    context.fillRect(x,bottom-fill,width,fill);
+    context.strokeStyle=ink;
+    context.lineWidth=3;
+    context.strokeRect(x,top,width,height);
+    context.beginPath();
+    for(let column=1;column<5;column++){
+      context.moveTo(x+width*column/5,top);
+      context.lineTo(x+width*column/5,bottom);
+    }
+    for(let row=1;row<4;row++){
+      context.moveTo(x,top+height*row/4);
+      context.lineTo(x+width,top+height*row/4);
+    }
+    context.stroke();
+  });
+}
+function updateReadout(visible,target,horizon,threshold,totalQuotes){
+  const current=visible.at(-1);
+  $('current-date').dateTime=current.date.slice(0,10);
+  $('current-date').textContent=fullDate.format(new Date(current.date.slice(0,10)));
+  $('current-quote').textContent=price(current[target]);
+  $('readout-market').textContent=target==='basis'?'New York basis':'New York spot price';
+  $('readout-horizon').textContent=horizon+'-day spike forecast';
+  $('current-risk').textContent=percent(current.probability);
+  $('henry-value').textContent=price(current.henry);
+  $('cutoff-value').textContent=price(current.spike_threshold);
+  $('quote-days').textContent=visible.length;
+  $('peak-risk').textContent=percent(Math.max(...visible.map(row=>row.probability)));
+  $('spike-days').textContent=visible.filter(row=>row.spike).length;
+  $('false-alerts').textContent=visible.filter(row=>!row.spike&&row.probability>=threshold).length;
+  $('previous-quote').disabled=visible.length<=1;
+  $('next-quote').disabled=visible.length>=totalQuotes;
+  drawRisk(current.probability);
+  drawMarket(visible,target);
+  drawForecast(current.probability,threshold);
+  $('recent-quotes').innerHTML=visible.slice(-4).reverse().map((row,index)=>{
+    const position=visible.length-index;
+    const alert=row.probability>=threshold;
+    const quoteDate=shortDate.format(new Date(row.date.slice(0,10))).toUpperCase();
+    const issueDate=shortDate.format(new Date(row.issue_date.slice(0,10))).toUpperCase();
+    return '<tr'+(index===0?' aria-current="date"':'')+'><td><button class="date-button" type="button" data-position="'+position+
+      '">'+quoteDate+'</button></td><td>'+price(row[target])+'</td><td>'+percent(row.probability)+'</td><td>'+issueDate+
+      '</td><td><span class="alert-pill" data-active="'+alert+'">'+(alert?'ON':'OFF')+'</span></td></tr>';
+  }).join('');
+}
 function update(){
   const [sample,target,horizon,winter]=['sample','target','horizon','winter'].map(id=>$(id).value);
   const p=Number($('threshold').value)/100;
@@ -71,36 +351,33 @@ function update(){
   const selected=replay[[sample,target,horizon,winter].join('|')];
   if(!selected) return;
   const names=order.filter(m=>m in selected), focus=names.at(-1), daily=selected[focus];
-  const alerts=daily.filter(r=>r.probability>=p), spikes=daily.filter(r=>r.spike);
-  $('cards').innerHTML=[['Quote days',daily.length],['Spike days',spikes.length],
-    ['False alerts',alerts.filter(r=>!r.spike).length],['Peak risk',percent(Math.max(...daily.map(r=>r.probability)))]]
-    .map(([name,value])=>'<div class="card"><small>'+name+'</small><strong>'+value+'</strong></div>').join('');
   const scrub=$('scrub');
   const last=Math.min(Number(scrub.value),daily.length);
   scrub.max=daily.length;
-  const visible=selected[focus].slice(0,last), seen=visible.at(-1).date;
-  const visibleSpikes=spikes.filter(r=>r.date<=seen), visibleAlerts=alerts.filter(r=>r.date<=seen);
-  $('position').value=seen.slice(0,10);
+  const visible=daily.slice(0,last);
+  const visibleSpikes=visible.filter(r=>r.spike), visibleAlerts=visible.filter(r=>r.probability>=p);
+  $('position').value=visible.at(-1).date.slice(0,10);
+  updateReadout(visible,target,horizon,p,daily.length);
   const x=visible.map(r=>r.date), targetLabel=target==='basis'?'New York basis':'New York spot price';
   const traces=[
-    {x,y:visible.map(r=>r[target]),name:targetLabel,type:'scatter',mode:'lines',line:{color:'#69d0ef',width:2},hovertemplate:'%{x|%b %d}<br>$%{y:.2f}<extra></extra>'},
-    {x,y:visible.map(r=>r.spike_threshold),name:'Observed spike cutoff',type:'scatter',mode:'lines',line:{color:'#8b9bb1',dash:'dot'},hovertemplate:'$%{y:.2f}<extra></extra>'},
-    {x:visibleSpikes.map(r=>r.date),y:visibleSpikes.map(r=>r[target]),name:'Observed spike',mode:'markers',type:'scatter',marker:{color:'#ff9f73',size:8}}
+    {x,y:visible.map(r=>r[target]),name:targetLabel,type:'scatter',mode:'lines',line:{color:ink,width:2},hovertemplate:'%{x|%b %d}<br>$%{y:.2f}<extra></extra>'},
+    {x,y:visible.map(r=>r.spike_threshold),name:'Observed spike cutoff',type:'scatter',mode:'lines',line:{color:rule,dash:'dot'},hovertemplate:'$%{y:.2f}<extra></extra>'},
+    {x:visibleSpikes.map(r=>r.date),y:visibleSpikes.map(r=>r[target]),name:'Observed spike',mode:'markers',type:'scatter',marker:{color:accent,size:8}}
   ];
   for(const model of names){
     const rows=selected[model].slice(0,last);
     traces.push({x:rows.map(r=>r.date),y:rows.map(r=>r.probability),name:model,xaxis:'x',yaxis:'y2',type:'scatter',
-      mode:'lines',line:{color:colors[model],width:2},customdata:rows.map(r=>r.issue_date.slice(0,10)),
+      mode:'lines',line:{color:colors[model],dash:['dot','dash','solid','dashdot'][order.indexOf(model)],width:2},customdata:rows.map(r=>r.issue_date.slice(0,10)),
       hovertemplate:'%{x|%b %d}<br>Risk %{y:.1%}<br>Issued %{customdata}'});
   }
   traces.push({x:visibleAlerts.map(r=>r.date),y:visibleAlerts.map(r=>r.probability),type:'scatter',mode:'markers',yaxis:'y2',
-    name:'Alert',marker:{color:'#ff9f73',size:8,symbol:'triangle-up'}});
-  Plotly.react('timeline',traces,{template:figures[0].layout.template,paper_bgcolor:'#101d2d',plot_bgcolor:'#101d2d',
-    font:{color:'#e2eaf6'},height:530,margin:{l:62,r:22,t:24,b:112},
-    yaxis:{domain:[.52,1],title:'$/MMBtu',gridcolor:'#23334a'},
-    yaxis2:{domain:[0,.41],title:'Spike probability',tickformat:'.0%',range:[0,1],gridcolor:'#23334a'},
-    xaxis:{anchor:'y2',gridcolor:'#23334a',title:'Quote date',range:[daily[0].date,daily.at(-1).date]},hovermode:'x unified',
-    legend:{orientation:'h',y:-.22},shapes:[{type:'line',xref:'paper',x0:0,x1:1,yref:'y2',y0:p,y1:p,line:{color:'#ff9f73',dash:'dot'}}],
+    name:'Alert',marker:{color:accent,size:8,symbol:'triangle-up'}});
+  Plotly.react('timeline',traces,{template:figures[0].layout.template,paper_bgcolor:paper,plot_bgcolor:paper,
+    font:{color:ink,family:mono,size:12},height:530,margin:{l:62,r:22,t:24,b:112},
+    yaxis:{domain:[.52,1],title:'$/MMBtu',gridcolor:track},
+    yaxis2:{domain:[0,.41],title:'Spike probability',tickformat:'.0%',range:[0,1],gridcolor:track},
+    xaxis:{anchor:'y2',gridcolor:track,title:'Quote date',range:[daily[0].date,daily.at(-1).date]},hovermode:'x unified',
+    legend:{orientation:'h',y:-.22},shapes:[{type:'line',xref:'paper',x0:0,x1:1,yref:'y2',y0:p,y1:p,line:{color:accent,dash:'dot'}}],
     uirevision:[sample,target,horizon,winter].join('|')},opts);
   const rows=scores.filter(r=>r.sample===sample&&r.target===target&&r.horizon===Number(horizon));
   $('scores').innerHTML='<caption>All held-out winters in the selected sample and horizon. Timing metrics use the fixed 20% alert threshold.</caption>'+
@@ -110,7 +387,7 @@ function update(){
 }
 function endOfWinter(){
   stop();
-  const key=['sample','target','horizon','winter'].map(id=>$(id).value).join('|');
+  const key=selectedKey();
   const rows=Object.values(replay[key]||{})[0]||[];
   $('scrub').max=Math.max(1,rows.length);
   $('scrub').value=$('scrub').max;
@@ -120,11 +397,31 @@ for(const id of ['sample','target','horizon']) $(id).addEventListener('change',(
 $('winter').addEventListener('change',endOfWinter);
 $('threshold').addEventListener('input',update);
 $('scrub').addEventListener('input',()=>{stop();update()});
+$('previous-quote').addEventListener('click',()=>moveTo(Number($('scrub').value)-1));
+$('next-quote').addEventListener('click',()=>moveTo(Number($('scrub').value)+1));
+$('recent-quotes').addEventListener('click',event=>{
+  const date=event.target.closest('button[data-position]');
+  if(date) moveTo(Number(date.dataset.position));
+});
+function toggleMenu(open){
+  $('menu').setAttribute('aria-expanded',String(open));
+  $('report-nav').hidden=!open;
+}
+$('menu').addEventListener('click',()=>toggleMenu($('report-nav').hidden));
+$('report-nav').addEventListener('click',event=>{
+  if(event.target.closest('a')) toggleMenu(false);
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!$('report-nav').hidden){
+    toggleMenu(false);
+    $('menu').focus();
+  }
+});
 $('play').addEventListener('click',()=>{
   if(player!==null){stop();return}
   const scrub=$('scrub');
   if(Number(scrub.value)>=Number(scrub.max)) scrub.value=1;
-  $('play').textContent='Pause replay';
+  setPlaying(true);
   update();
   player=setInterval(()=>{
     if(Number(scrub.value)>=Number(scrub.max)){stop();return}
