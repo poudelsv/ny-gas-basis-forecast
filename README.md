@@ -2,6 +2,8 @@
 
 Can forecasts of cold in New York City and freeze risk in Appalachia, combined with storage and pipeline constraints, warn buyers of local gas price spikes?
 
+**[Open the live Winter Risk Replay](https://ny-winter-gas-risk-replay.poudelsv.chatgpt.site)** · Private demo for the project owner. Other readers can use the offline replay below.
+
 ## Project files
 
 | File | Contents |
